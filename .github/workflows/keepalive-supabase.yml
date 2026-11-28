@@ -1,12 +1,14 @@
 name: keepalive-supabase
-# Supabase 免費專案閒置 1 週會暫停，每 3 天打一次輕量查詢保活
+# Supabase 免費專案閒置 1 週會暫停；2026-11-27 收到暫停警告，證明每 3 天 1 次查詢不夠
+# （保活 #5–#10 於 11/10–11/25 都有跑，但 Supabase 要求每天數次請求）。
+# 改為每天 4 次（03:17、09:17、15:17、21:17 UTC），每次 1 次輕量查詢。
 # 注意：新版 Supabase 閘道的 /rest/v1/ 根端點只接受 secret key（2026-11-09 診斷確認，
 # 回 UNAUTHORIZED_INVALID_API_KEY_TYPE），因此改查一張有 anon 讀取 policy 的
 # keepalive 小表，publishable key 即可。SUPABASE_ANON_KEY secret 現存的是新版
 # publishable key（sb_publishable_ 開頭）。
 on:
   schedule:
-    - cron: "17 3 */3 * *"
+    - cron: "17 3,9,15,21 * * *"
   workflow_dispatch:
 jobs:
   ping:
